@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/ios-filled/192/ffffff/shield.png">
+    <title>ShadowKeep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Resilient Styles for Mobile & Offline Booting */
+        :root {
+            --accent: #ffffff;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fafafa;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #root {
+            height: 100vh;
+            display: flex;
+            background-color: #000;
+        }
+        /* Fallback Layout if Tailwind fails */
+        nav { 
+            background: #000;
+            border-right: 1px solid #18181b;
+        }
+        @media (min-width: 768px) { nav { min-width: 256px; } }
+        main { 
+            flex: 1; 
+            overflow-y: auto; 
+            background: #000;
+        }
+
+        #boot-loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .logo-inner { width: 12px; height: 12px; background: white; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
+        .boot-text { font-size: 10px; font-weight: 900; letter-spacing: 0.5em; text-transform: uppercase; color: #444; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-black text-white selection:bg-white selection:text-black">
+    <div id="boot-loader">
+        <div class="logo-box"><div class="logo-inner"></div></div>
+        <div class="boot-text">ShadowKeep Booting...</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('boot-loader');
+            setTimeout(() => { 
+                if(loader) {
+                    loader.style.opacity = '0'; 
+                    setTimeout(() => loader.remove(), 500); 
+                }
+            }, 800);
+
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('SW Registration failed: ', err);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

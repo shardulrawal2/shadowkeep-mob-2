@@ -1,0 +1,6 @@
+{
+  "name": "ShadowKeep - Tasks & Notes",
+  "description": "A minimalist, dark-themed To-Do List and Notes Keeper with rich text editing, offline storage, and reminder notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

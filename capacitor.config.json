@@ -1,0 +1,16 @@
+{
+  "appId": "com.shadowkeep.app",
+  "appName": "ShadowKeep",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#FFFFFF",
+      "sound": "beep.wav"
+    }
+  }
+}

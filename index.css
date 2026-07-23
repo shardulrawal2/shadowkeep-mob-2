@@ -1,0 +1,6 @@
+/* ShadowKeep Base CSS */
+@layer base {
+  :root {
+    --accent: #ffffff;
+  }
+}
